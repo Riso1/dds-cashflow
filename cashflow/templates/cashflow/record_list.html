@@ -1,0 +1,144 @@
+{% extends 'cashflow/base.html' %}
+{% load static %}
+
+{% block title %}Записи ДДС{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+    <div>
+        <h1 class="mb-1">Движение денежных средств</h1>
+        <div class="small-muted">Учет поступлений и списаний с фильтрами и зависимыми справочниками.</div>
+    </div>
+    <a href="{% url 'cashflow:record_create' %}" class="btn btn-primary">Новая запись</a>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <div class="small-muted">Пополнения</div>
+                <div class="h4 mb-0 money text-success">{{ total_income }} ₽</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <div class="small-muted">Списания</div>
+                <div class="h4 mb-0 money text-danger">{{ total_expense }} ₽</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <div class="small-muted">Итоговый баланс</div>
+                <div class="h4 mb-0 money">{{ balance }} ₽</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card mb-4">
+    <div class="card-body">
+        <form class="row g-3" method="get">
+            <div class="col-md-2">
+                <label class="form-label">Дата от</label>
+                <input type="date" class="form-control" name="date_from" value="{{ filters.date_from }}">
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">Дата до</label>
+                <input type="date" class="form-control" name="date_to" value="{{ filters.date_to }}">
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">Статус</label>
+                <select class="form-select" name="status">
+                    <option value="">Все</option>
+                    {% for status in statuses %}
+                        <option value="{{ status.id }}" {% if filters.status == status.id|stringformat:'s' %}selected{% endif %}>{{ status.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">Тип</label>
+                <select class="form-select" name="operation_type" id="id_operation_type_filter">
+                    <option value="">Все</option>
+                    {% for operation_type in operation_types %}
+                        <option value="{{ operation_type.id }}" {% if filters.operation_type == operation_type.id|stringformat:'s' %}selected{% endif %}>{{ operation_type.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">Категория</label>
+                <select class="form-select" name="category" id="id_category_filter">
+                    <option value="">Все</option>
+                    {% for category in categories %}
+                        <option value="{{ category.id }}" data-type="{{ category.operation_type_id }}" {% if filters.category == category.id|stringformat:'s' %}selected{% endif %}>{{ category.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">Подкатегория</label>
+                <select class="form-select" name="subcategory" id="id_subcategory_filter">
+                    <option value="">Все</option>
+                    {% for subcategory in subcategories %}
+                        <option value="{{ subcategory.id }}" data-category="{{ subcategory.category_id }}" {% if filters.subcategory == subcategory.id|stringformat:'s' %}selected{% endif %}>{{ subcategory.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-12 d-flex gap-2">
+                <button class="btn btn-primary" type="submit">Применить фильтры</button>
+                <a href="{% url 'cashflow:record_list' %}" class="btn btn-outline-secondary">Сбросить</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table align-middle">
+                <thead>
+                <tr>
+                    <th>Дата</th>
+                    <th>Статус</th>
+                    <th>Тип</th>
+                    <th>Категория</th>
+                    <th>Подкатегория</th>
+                    <th>Сумма</th>
+                    <th>Комментарий</th>
+                    <th></th>
+                </tr>
+                </thead>
+                <tbody>
+                {% for record in records %}
+                    <tr>
+                        <td>{{ record.date|date:'d.m.Y' }}</td>
+                        <td>{{ record.status.name }}</td>
+                        <td>{{ record.operation_type.name }}</td>
+                        <td>{{ record.category.name }}</td>
+                        <td>{{ record.subcategory.name }}</td>
+                        <td class="money">{{ record.amount }} ₽</td>
+                        <td>{{ record.comment|default:'—' }}</td>
+                        <td class="text-end">
+                            <div class="btn-group btn-group-sm">
+                                <a class="btn btn-outline-primary" href="{% url 'cashflow:record_update' record.pk %}">Изменить</a>
+                                <a class="btn btn-outline-danger" href="{% url 'cashflow:record_delete' record.pk %}">Удалить</a>
+                            </div>
+                        </td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="8" class="text-center py-4 text-muted">Записей пока нет.</td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{% static 'cashflow/js/filter-selects.js' %}"></script>
+{% endblock %}

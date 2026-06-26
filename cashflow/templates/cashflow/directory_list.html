@@ -1,0 +1,120 @@
+{% extends 'cashflow/base.html' %}
+
+{% block title %}Справочники{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h1 class="mb-1">Справочники</h1>
+        <div class="small-muted">Управление статусами, типами, категориями и подкатегориями.</div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-6">
+        <div class="card h-100">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h2 class="h5 mb-0">Статусы</h2>
+                    <a class="btn btn-sm btn-primary" href="{% url 'cashflow:directory_create' 'statuses' %}">Добавить</a>
+                </div>
+                <div class="list-group list-group-flush">
+                    {% for status in statuses %}
+                        <div class="list-group-item d-flex justify-content-between align-items-center px-0">
+                            <span>{{ status.name }}</span>
+                            <span class="btn-group btn-group-sm">
+                                <a class="btn btn-outline-primary" href="{% url 'cashflow:directory_update' 'statuses' status.pk %}">Изменить</a>
+                                <a class="btn btn-outline-danger" href="{% url 'cashflow:directory_delete' 'statuses' status.pk %}">Удалить</a>
+                            </span>
+                        </div>
+                    {% empty %}
+                        <div class="text-muted">Пока нет статусов.</div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-6">
+        <div class="card h-100">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h2 class="h5 mb-0">Типы операций</h2>
+                    <a class="btn btn-sm btn-primary" href="{% url 'cashflow:directory_create' 'types' %}">Добавить</a>
+                </div>
+                <div class="list-group list-group-flush">
+                    {% for operation_type in operation_types %}
+                        <div class="list-group-item d-flex justify-content-between align-items-center px-0">
+                            <span>{{ operation_type.name }}</span>
+                            <span class="btn-group btn-group-sm">
+                                <a class="btn btn-outline-primary" href="{% url 'cashflow:directory_update' 'types' operation_type.pk %}">Изменить</a>
+                                <a class="btn btn-outline-danger" href="{% url 'cashflow:directory_delete' 'types' operation_type.pk %}">Удалить</a>
+                            </span>
+                        </div>
+                    {% empty %}
+                        <div class="text-muted">Пока нет типов.</div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-6">
+        <div class="card h-100">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h2 class="h5 mb-0">Категории</h2>
+                    <a class="btn btn-sm btn-primary" href="{% url 'cashflow:directory_create' 'categories' %}">Добавить</a>
+                </div>
+                <div class="list-group list-group-flush">
+                    {% for category in categories %}
+                        <div class="list-group-item px-0">
+                            <div class="d-flex justify-content-between align-items-center gap-3">
+                                <div>
+                                    <div>{{ category.name }}</div>
+                                    <div class="small-muted">Тип: {{ category.operation_type.name }}</div>
+                                </div>
+                                <span class="btn-group btn-group-sm">
+                                    <a class="btn btn-outline-primary" href="{% url 'cashflow:directory_update' 'categories' category.pk %}">Изменить</a>
+                                    <a class="btn btn-outline-danger" href="{% url 'cashflow:directory_delete' 'categories' category.pk %}">Удалить</a>
+                                </span>
+                            </div>
+                        </div>
+                    {% empty %}
+                        <div class="text-muted">Пока нет категорий.</div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-6">
+        <div class="card h-100">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h2 class="h5 mb-0">Подкатегории</h2>
+                    <a class="btn btn-sm btn-primary" href="{% url 'cashflow:directory_create' 'subcategories' %}">Добавить</a>
+                </div>
+                <div class="list-group list-group-flush">
+                    {% for subcategory in subcategories %}
+                        <div class="list-group-item px-0">
+                            <div class="d-flex justify-content-between align-items-center gap-3">
+                                <div>
+                                    <div>{{ subcategory.name }}</div>
+                                    <div class="small-muted">Категория: {{ subcategory.category.name }} / {{ subcategory.category.operation_type.name }}</div>
+                                </div>
+                                <span class="btn-group btn-group-sm">
+                                    <a class="btn btn-outline-primary" href="{% url 'cashflow:directory_update' 'subcategories' subcategory.pk %}">Изменить</a>
+                                    <a class="btn btn-outline-danger" href="{% url 'cashflow:directory_delete' 'subcategories' subcategory.pk %}">Удалить</a>
+                                </span>
+                            </div>
+                        </div>
+                    {% empty %}
+                        <div class="text-muted">Пока нет подкатегорий.</div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
