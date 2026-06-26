@@ -41,13 +41,29 @@
 - HTML/CSS/Bootstrap
 - JavaScript
 
+## Скриншоты интерфейса
+
+### Главная страница
+
+![Главная страница](screenshots/main.png)
+
+### Создание записи
+
+![Пустая форма создания записи](screenshots/create-record_1.png)
+
+![Заполненная форма создания записи](screenshots/create-record_2.png)
+
+### Справочники
+
+![Справочники](screenshots/directories.png)
+
 ## Запуск проекта
 
 ### 1. Клонировать репозиторий
 
 ```bash
-git clone <ссылка-на-репозиторий>
-cd dds_cashflow_project
+git clone https://github.com/Riso1/dds-cashflow.git
+cd dds-cashflow
 ```
 
 ### 2. Создать и активировать виртуальное окружение
